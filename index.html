@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>城市食驗任務｜坐坐吧 × 艋舺城市食驗室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE8D6;
+    --paper-deep:#E4DBC4;
+    --ink:#2A241E;
+    --ink-soft:#5A5245;
+    --brick:#9C3F2C;
+    --brick-deep:#7C3223;
+    --lab:#5F7A52;
+    --lab-deep:#46603A;
+    --amber:#BE8A32;
+    --line:#BDB295;
+    --stamp:#A73A2C;
+    --paper-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 30px 60px rgba(30,20,10,.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 20% 0%, #33291f 0%, #1c1712 55%, #14100c 100%);
+    min-height:100vh;
+    font-family:'Noto Sans TC','Noto Serif TC',sans-serif;
+    color:var(--ink);
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:48px 20px;
+  }
+  .stage{
+    width:100%;
+    max-width:1100px;
+    display:flex;
+    gap:56px;
+    align-items:flex-start;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .intro{
+    color:#EFE8D6;
+    max-width:300px;
+    padding-top:34px;
+  }
+  .intro .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    color:#C7A15B;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .intro h1{
+    font-family:'Noto Serif TC',serif;
+    font-weight:900;
+    font-size:30px;
+    line-height:1.35;
+    margin:0 0 16px;
+  }
+  .intro p{
+    font-size:13.5px;
+    line-height:1.9;
+    color:#C9BFA9;
+    margin:0 0 12px;
+  }
+  .intro .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    color:#8FAE80;
+    border:1px solid #4c5c40;
+    background:rgba(95,122,82,.12);
+    padding:6px 10px;
+    border-radius:20px;
+    margin-top:10px;
+  }
+  .tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#8FAE80;}
+
+  /* PHONE FRAME */
+  .phone{
+    width:380px;
+    background:var(--ink);
+    border-radius:38px;
+    padding:14px;
+    box-shadow:0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.04);
+    flex-shrink:0;
+  }
+  .screen{
+    width:100%;
+    height:760px;
+    background:var(--paper);
+    border-radius:26px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(255,255,255,.35), transparent 40%),
+      repeating-linear-gradient(0deg, rgba(90,80,60,.035) 0px, rgba(90,80,60,.035) 1px, transparent 1px, transparent 26px);
+  }
+  .notch{
+    position:absolute; top:8px; left:50%; transform:translateX(-50%);
+    width:90px; height:18px; background:var(--ink); border-radius:12px; z-index:20;
+  }
+
+  /* HEADER / TEST TUBE PROGRESS */
+  .app-header{
+    padding:30px 20px 14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border-bottom:1px dashed var(--line);
+    background:var(--paper);
+    position:relative;
+    z-index:5;
+  }
+  .brandmark{
+    font-family:'Noto Serif TC',serif;
+    font-weight:900;
+    font-size:15px;
+    line-height:1.15;
+  }
+  .brandmark small{
+    display:block;
+    font-family:'Space Mono',monospace;
+    font-weight:400;
+    font-size:9px;
+    letter-spacing:.1em;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .tube-wrap{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .tube-label{
+    font-family:'Space Mono',monospace;
+    font-size:9px;
+    color:var(--ink-soft);
+    text-align:right;
+    line-height:1.4;
+  }
+  .tube-label b{color:var(--lab-deep);font-size:11px;}
+  .tube{
+    width:16px;
+    height:38px;
+    border:1.5px solid var(--ink);
+    border-top:none;
+    border-radius:0 0 8px 8px;
+    position:relative;
+    background:#fff;
+    overflow:hidden;
+  }
+  .tube::before{
+    content:'';
+    position:absolute; top:-3px; left:-3px; right:-3px;
+    height:3px; background:var(--ink);
+  }
+  .tube-fill{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:0%;
+    background:linear-gradient(180deg, #7C9B6C, var(--lab-deep));
+    transition:height .6s cubic-bezier(.4,1.4,.6,1);
+  }
+  .tube-fill::after{
+    content:'';
+    position:absolute; top:-3px; left:0; right:0; height:5px;
+    background:radial-gradient(ellipse at center, rgba(255,255,255,.5), transparent 70%);
+  }
+
+  /* PRODUCT STRIP */
+  .product-strip{
+    padding:16px 20px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    background:var(--paper-deep);
+    border-bottom:1px solid var(--line);
+  }
+  .product-icon{
+    width:44px;height:44px;flex-shrink:0;
+    border-radius:10px;
+    background:var(--lab);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .product-meta{font-size:11px;color:var(--ink-soft);line-height:1.5;}
+  .product-meta b{
+    display:block;
+    font-family:'Noto Serif TC',serif;
+    font-size:15px;
+    color:var(--ink);
+    font-weight:700;
+  }
+  .scan-pill{
+    margin-left:auto;
+    font-family:'Space Mono',monospace;
+    font-size:9px;
+    color:var(--brick-deep);
+    background:rgba(156,63,44,.1);
+    border:1px solid rgba(156,63,44,.3);
+    padding:4px 8px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+
+  /* CONTENT AREA */
+  .content{
+    flex:1;
+    overflow-y:auto;
+    padding:20px 20px 100px;
+  }
+  .content::-webkit-scrollbar{width:0;}
+  .view{display:none;}
+  .view.active{display:block; animation:fadeUp .35s ease;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .section-eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    letter-spacing:.12em;
+    color:var(--amber);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  h2.view-title{
+    font-family:'Noto Serif TC',serif;
+    font-weight:900;
+    font-size:21px;
+    margin:0 0 14px;
+    line-height:1.4;
+  }
+  .story-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:14px;
+    box-shadow:0 2px 0 rgba(0,0,0,.03);
+  }
+  .story-card p{
+    font-size:13px;
+    line-height:1.95;
+    color:var(--ink);
+    margin:0 0 10px;
+  }
+  .story-card p:last-child{margin-bottom:0;}
+  .divider-label{
+    display:flex;align-items:center;gap:8px;
+    font-family:'Space Mono',monospace;
+    font-size:9.5px;
+    color:var(--ink-soft);
+    margin:20px 0 10px;
+  }
+  .divider-label::before,.divider-label::after{
+    content:'';flex:1;height:1px;background:var(--line);
+  }
+
+  .meta-row{display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;}
+  .meta-chip{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    background:var(--paper-deep);
+    border:1px solid var(--line);
+    padding:5px 9px;
+    border-radius:8px;
+  }
+
+  /* ROUTE STEPS */
+  .route-line{position:relative; padding-left:26px;}
+  .route-line::before{
+    content:'';
+    position:absolute; left:8px; top:6px; bottom:6px;
+    width:2px;
+    background:repeating-linear-gradient(180deg, var(--line) 0 4px, transparent 4px 8px);
+  }
+  .step{
+    position:relative;
+    margin-bottom:22px;
+    cursor:pointer;
+  }
+  .step:last-child{margin-bottom:4px;}
+  .step-dot{
+    position:absolute; left:-26px; top:2px;
+    width:17px; height:17px;
+    border-radius:50%;
+    border:2px solid var(--brick);
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .25s;
+  }
+  .step-dot::after{
+    content:'';
+    width:7px;height:7px;border-radius:50%;
+    background:var(--brick);
+    transform:scale(0);
+    transition:transform .25s;
+  }
+  .step.done .step-dot{background:var(--lab); border-color:var(--lab-deep);}
+  .step.done .step-dot::after{background:#fff; transform:scale(1);}
+  .step-head{
+    display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+  }
+  .step-head b{
+    font-family:'Noto Serif TC',serif;
+    font-size:14.5px;
+    font-weight:700;
+  }
+  .step-time{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .step-task{
+    font-size:12px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    margin-top:4px;
+  }
+  .step.done .step-task{color:var(--lab-deep);}
+  .step-check{
+    display:inline-flex; align-items:center; gap:5px;
+    margin-top:8px;
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    color:var(--brick-deep);
+    border:1px solid var(--brick);
+    padding:4px 9px;
+    border-radius:20px;
+    transition:all .2s;
+  }
+  .step.done .step-check{
+    color:#fff; background:var(--lab-deep); border-color:var(--lab-deep);
+  }
+
+  .access-note{
+    margin-top:20px;
+    background:rgba(95,122,82,.08);
+    border:1px dashed var(--lab);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:11px;
+    line-height:1.8;
+    color:var(--lab-deep);
+  }
+  .access-note b{display:block; font-size:11.5px; margin-bottom:3px;}
+
+  /* REWARD / STAMP CARD */
+  .stamp-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 16px;
+    text-align:center;
+  }
+  .stamp-card .status{
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+  }
+  .stamp-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .stamp{
+    aspect-ratio:1;
+    border:1.5px dashed var(--line);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    font-family:'Space Mono',monospace;
+    font-size:8px;
+    color:var(--line);
+  }
+  .stamp .mark{
+    position:absolute; inset:0;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+    border:2px solid var(--stamp);
+    color:var(--stamp);
+    font-family:'Noto Serif TC',serif;
+    font-weight:900;
+    font-size:11px;
+    opacity:0;
+    transform:scale(1.4) rotate(-14deg);
+    transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .stamp.on .mark{opacity:1; transform:scale(1) rotate(-14deg);}
+  .stamp.on{border-color:transparent;}
+
+  .reward-list{text-align:left; margin-top:4px;}
+  .reward-item{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:10px 0;
+    border-bottom:1px solid var(--paper-deep);
+    font-size:12px;
+  }
+  .reward-item:last-child{border-bottom:none;}
+  .reward-icon{
+    width:26px;height:26px;border-radius:8px;flex-shrink:0;
+    background:var(--paper-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;
+  }
+  .reward-item .r-title{font-weight:700; color:var(--ink);}
+  .reward-item .r-sub{color:var(--ink-soft); font-size:10.5px; margin-top:2px;}
+  .reward-item.locked{opacity:.4;}
+
+  .cta-btn{
+    display:block; width:100%;
+    text-align:center;
+    margin-top:16px;
+    background:var(--brick);
+    color:#fff;
+    border:none;
+    padding:13px;
+    border-radius:12px;
+    font-family:'Noto Sans TC',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.02em;
+    cursor:pointer;
+    transition:filter .15s;
+  }
+  .cta-btn:hover{filter:brightness(1.08);}
+  .cta-btn:active{filter:brightness(.95);}
+  .cta-btn.ghost{
+    background:transparent;
+    color:var(--brick);
+    border:1.5px solid var(--brick);
+  }
+
+  /* MASCOT */
+  .mascot-row{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:16px;
+    background:var(--ink);
+    border-radius:12px;
+    padding:10px 12px;
+  }
+  .mascot-row .txt{color:#EFE8D6; font-size:11px; line-height:1.6;}
+  .mascot-row .txt b{color:#C7A15B; font-family:'Noto Serif TC',serif; font-size:12.5px; display:block;}
+
+  /* BOTTOM NAV */
+  .navbar{
+    position:absolute; bottom:0; left:0; right:0;
+    display:flex;
+    background:rgba(239,232,214,.95);
+    backdrop-filter:blur(6px);
+    border-top:1px solid var(--line);
+    padding:10px 8px 16px;
+    gap:4px;
+  }
+  .navbtn{
+    flex:1;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    background:none; border:none;
+    padding:6px 2px;
+    cursor:pointer;
+    color:var(--ink-soft);
+    font-family:'Noto Sans TC',sans-serif;
+    font-size:10px;
+    border-radius:10px;
+    transition:all .2s;
+  }
+  .navbtn .ic{font-size:16px;}
+  .navbtn.active{color:var(--brick-deep); background:rgba(156,63,44,.08); font-weight:700;}
+
+  @media (max-width:820px){
+    .stage{flex-direction:column; align-items:center;}
+    .intro{max-width:380px; text-align:left; padding-top:0;}
+  }
+  @media (max-width:420px){
+    body{padding:20px 0;}
+    .phone{width:100%; border-radius:0; padding:0; box-shadow:none;}
+    .screen{height:100vh; border-radius:0;}
+    .notch{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <div class="intro">
+    <div class="eyebrow">Prototype · 體驗原型</div>
+    <h1>掃杯墊，<br>進萬華做一場食驗</h1>
+    <p>顧客掃描杯墊或外帶包裝上的 QR Code，會直接進入右側這個頁面 —— 這是「艋舺城市食驗室」核心體驗的可互動原型，示範以「青草巷．涼水」為例的完整任務流程。</p>
+    <p>試著點右邊畫面下方的分頁切換，並在「走進萬華」勾選任務，觀察頂部試管與最後的收藏卡如何跟著變化。</p>
+    <div class="tag">試管會隨任務完成而注滿</div>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="notch"></div>
+
+      <div class="app-header">
+        <div class="brandmark">坐坐吧<small>MÀNG·GÀ FIELD LAB</small></div>
+        <div class="tube-wrap">
+          <div class="tube-label">食驗<br><b id="progressText">0/4</b></div>
+          <div class="tube"><div class="tube-fill" id="tubeFill"></div></div>
+        </div>
+      </div>
+
+      <div class="product-strip">
+        <div class="product-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M9 2v6.5L4 18a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3l-5-9.5V2" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M7 15h10" stroke="#fff" stroke-width="1.6"/>
+            <path d="M8 2h8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-meta">
+          <b>青草巷．涼水</b>
+          艋舺特色品項 · SAMPLE NO. 002
+        </div>
+        <div class="scan-pill">✓ 已掃描</div>
+      </div>
+
+      <div class="content">
+
+        <!-- VIEW 1: TASK / STORY -->
+        <div class="view active" id="view-task">
+          <div class="section-eyebrow">城市食驗任務</div>
+          <h2 class="view-title">一巷子的青草，<br>是艋舺人的家庭藥房</h2>
+
+          <div class="mascot-row">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" style="flex-shrink:0">
+              <circle cx="12" cy="12" r="11" fill="#5F7A52"/>
+              <circle cx="9" cy="10.5" r="1.3" fill="#EFE8D6"/>
+              <circle cx="15" cy="10.5" r="1.3" fill="#EFE8D6"/>
+              <path d="M8.5 14.5c1.5 1.4 5.5 1.4 7 0" stroke="#EFE8D6" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M12 2v2" stroke="#EFE8D6" stroke-width="1.4"/>
+            </svg>
+            <div class="txt"><b>艋舺在地實驗家</b>今天要帶你去龍山寺旁的青草巷，找一味你沒喝過的青草茶。</div>
+          </div>
+
+          <div class="story-card">
+            <p>龍山寺周邊聚集了台北僅存的青草藥草店家聚落，早年沒有西藥房的年代，這裡是艋舺人生病、消暑、調養身體時最先想到的地方。一把靑草、一句經驗談，就是一帖家傳配方。</p>
+            <p>「青草巷．涼水」以店內既有的青草茶為底，重新設計成一款連結這段生活記憶的飲品 —— 喝的不只是消暑，也是這條巷子留下來的庶民智慧。</p>
+          </div>
+
+          <div class="meta-row">
+            <div class="meta-chip">步行 15 分</div>
+            <div class="meta-chip">距離 900m</div>
+            <div class="meta-chip">紅樓周邊短程</div>
+          </div>
+
+          <button class="cta-btn" onclick="goTo('route')">出發，走進萬華 →</button>
+          <button class="cta-btn ghost" style="margin-top:8px" onclick="alert('已收藏，下次造訪萬華時可從「我的食驗」繼續完成。')">先收藏，下次再走</button>
+        </div>
+
+        <!-- VIEW 2: ROUTE -->
+        <div class="view" id="view-route">
+          <div class="section-eyebrow">走進萬華</div>
+          <h2 class="view-title">紅樓周邊短程任務</h2>
+          <p style="font-size:12px; color:var(--ink-soft); line-height:1.8; margin:-6px 0 18px;">
+            沿途設有休息點與無障礙路線標示，時間抓不準也沒關係，隨時可以先收藏、下次再繼續。
+          </p>
+
+          <div class="route-line" id="routeList">
+            <div class="step" data-idx="1">
+              <div class="step-dot"></div>
+              <div class="step-head"><b>西門紅樓</b><span class="step-time">起點・0 分</span></div>
+              <div class="step-task">看看你手上這杯「青草巷．涼水」，猜猜底層是哪一種青草熬煮的，寫下你的猜測再出發驗證。</div>
+              <div class="step-check" onclick="toggleStep(this)">點一下完成任務</div>
+            </div>
+            <div class="step" data-idx="2">
+              <div class="step-dot"></div>
+              <div class="step-head"><b>剝皮寮歷史街區</b><span class="step-time">步行 8 分</span></div>
+              <div class="step-task">留意路上中藥行、青草茶攤的招牌，拍下一種你沒看過的青草藥材名稱。</div>
+              <div class="step-check" onclick="toggleStep(this)">點一下完成任務</div>
+            </div>
+            <div class="step" data-idx="3">
+              <div class="step-dot"></div>
+              <div class="step-head"><b>龍山寺青草巷</b><span class="step-time">步行 12 分</span></div>
+              <div class="step-task">走進任一青草店，問老闆「青草巷．涼水」底層可能是什麼藥材，順便記下一款你沒喝過的青草茶名稱。</div>
+              <div class="step-check" onclick="toggleStep(this)">點一下完成任務</div>
+            </div>
+            <div class="step" data-idx="4">
+              <div class="step-dot"></div>
+              <div class="step-head"><b>龍山寺廣場</b><span class="step-time">步行 15 分</span></div>
+              <div class="step-task">對照你在店裡問到的答案，完成三題青草茶小問答，公布這杯飲品的真正配方。</div>
+              <div class="step-check" onclick="toggleStep(this)">點一下完成任務</div>
+            </div>
+          </div>
+
+          <div class="access-note">
+            <b>青銀友善路線</b>
+            全程步道平整、無高低差，沿途 2 處設有座椅可休息；若不方便走完全程，也可回店內完成問答版本，同樣能領取獎勵。
+          </div>
+
+          <button class="cta-btn" style="margin-top:20px" onclick="goTo('reward')">查看我的食驗證明 →</button>
+        </div>
+
+        <!-- VIEW 3: REWARD -->
+        <div class="view" id="view-reward">
+          <div class="section-eyebrow">完成食驗</div>
+          <h2 class="view-title">你的城市食驗紀錄</h2>
+
+          <div class="stamp-card">
+            <div class="status" id="stampStatus">已完成 0 / 4 項任務</div>
+            <div class="stamp-grid" id="stampGrid">
+              <div class="stamp" data-s="1"><span>紅樓</span><div class="mark">壹</div></div>
+              <div class="stamp" data-s="2"><span>剝皮寮</span><div class="mark">貳</div></div>
+              <div class="stamp" data-s="3"><span>青草巷</span><div class="mark">參</div></div>
+              <div class="stamp" data-s="4"><span>龍山寺</span><div class="mark">肆</div></div>
+            </div>
+
+            <div class="reward-list">
+              <div class="reward-item" data-need="1">
+                <div class="reward-icon">🏅</div>
+                <div><div class="r-title">數位徽章＋下次折抵</div><div class="r-sub">完成店內故事問答即可獲得</div></div>
+              </div>
+              <div class="reward-item" data-need="2">
+                <div class="reward-icon">🎟️</div>
+                <div><div class="r-title">紅樓限定貼紙 / 明信片</div><div class="r-sub">完成紅樓周邊任務兌換</div></div>
+              </div>
+              <div class="reward-item" data-need="4">
+                <div class="reward-icon">🗂️</div>
+                <div><div class="r-title">當月城市食驗收藏卡</div><div class="r-sub">完成街區與合作店家任務兌換</div></div>
+              </div>
+              <div class="reward-item" data-need="99">
+                <div class="reward-icon">🗺️</div>
+                <div><div class="r-title">完整城市食驗地圖</div><div class="r-sub">集滿不同主題任務後兌換</div></div>
+              </div>
+            </div>
+
+            <button class="cta-btn" style="margin-top:16px" onclick="alert('實體獎勵已存入你的帳號，下次到店出示此頁即可領取。')">下次到店領取實體獎勵</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="navbar">
+        <button class="navbtn active" data-view="task" onclick="goTo('task')">
+          <span class="ic">📖</span>食驗任務
+        </button>
+        <button class="navbtn" data-view="route" onclick="goTo('route')">
+          <span class="ic">🧭</span>走進萬華
+        </button>
+        <button class="navbtn" data-view="reward" onclick="goTo('reward')">
+          <span class="ic">🧪</span>食驗證明
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function goTo(name){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+name).classList.add('active');
+    document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
+    document.querySelector('.content').scrollTop = 0;
+  }
+
+  function toggleStep(el){
+    const step = el.closest('.step');
+    step.classList.toggle('done');
+    el.textContent = step.classList.contains('done') ? '✓ 已完成' : '點一下完成任務';
+    updateProgress();
+  }
+
+  function updateProgress(){
+    const total = 4;
+    const done = document.querySelectorAll('.step.done').length;
+    document.getElementById('progressText').textContent = done + '/' + total;
+    document.getElementById('tubeFill').style.height = (done/total*100) + '%';
+    document.getElementById('stampStatus').textContent = '已完成 ' + done + ' / ' + total + ' 項任務';
+
+    document.querySelectorAll('.stamp').forEach(s=>{
+      s.classList.toggle('on', Number(s.dataset.s) <= done);
+    });
+    document.querySelectorAll('.reward-item').forEach(r=>{
+      const need = Number(r.dataset.need);
+      r.classList.toggle('locked', done < need);
+    });
+  }
+
+  updateProgress();
+</script>
+
+</body>
+</html>
